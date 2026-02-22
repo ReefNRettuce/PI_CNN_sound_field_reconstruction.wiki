@@ -1,7 +1,7 @@
 # PICNN Sound Field Reconstruction
 
 A Physics-Informed Convolutional Neural Network for reconstructing 2D acoustic pressure fields from sparse microphone measurements. The purpose of this is to learn. This is essentially a copy of the paper PHYSICS-INFORMED CONVOLUTIONAL NEURAL NETWORK WITH BICUBIC SPLINE
-INTERPOLATION FOR SOUND FIELD ESTIMATION
+INTERPOLATION FOR SOUND FIELD ESTIMATION. 
 
 ## Table of Contents
 
@@ -37,7 +37,7 @@ INTERPOLATION FOR SOUND FIELD ESTIMATION
 
 ## Overview
 
-This project implements a Physics-Informed CNN (PICNN) for sound field reconstruction based on [Koyama et al. (2022)](https://arxiv.org/abs/2110.04178). Given sparse pressure measurements from only 16 microphones arranged in a 4×4 grid, the network reconstructs the full 2D pressure field across a 3m × 3m room at 300 Hz.
+This project implements a Physics-Informed CNN (PICNN) for sound field reconstruction based on [[Kazuhide et al. (2022)](https://arxiv.org/abs/2207.10937). Given sparse pressure measurements from only 16 microphones arranged in a 4×4 grid, the network reconstructs the full 2D pressure field across a 3m × 3m room at 300 Hz.
 
 **Key Features:**
 - Reconstructs complex-valued pressure fields (real + imaginary)
@@ -124,7 +124,7 @@ The network outputs 8 channels representing:
 | 6 | $\partial p_i / \partial y$ |
 | 7 | $\partial^2 p_i / \partial x \partial y$ |
 
-This structure enables the Helmholtz loss to be computed using bicubic spline interpolation.
+This structure enables the Helmholtz loss to be computed using bicubic interpolation (referred to as bicubic spline interpolation, however it is bicubic interpolation).
 
 ### Partial Convolutions
 
@@ -162,7 +162,7 @@ scale_factor = max(|real|.max(), |imag|.max())
 normalized_field = field / scale_factor
 ```
 
-This is essential for training stability — without it, physics loss can reach billions.
+This is essential for training stability — without it, physics loss can reach billions.(Originally without this the physics loss was around 6 billion). 
 
 ---
 
@@ -187,7 +187,7 @@ if epoch < 50:
     lambda = 0.0  # Data-only training
 elif epoch < 500:
     progress = (epoch - 50) / 450
-    lambda = 10 ** (-7 + 4 * progress)  # Ramp from 1e-7 to 1e-3
+    lambda = 10 ** (-7 + 4 * progress)  # Ramp from 1e-7 to 1e-3 (Initially this started as 1e-9 but then I experimented. 1e-7 is a good middle ground. 1e-6 is too fast. 1e-9 is too slow.)
 else:
     lambda = 1e-3
 ```
@@ -336,6 +336,12 @@ The next phase extends this work to ultrasound using Physics-Informed Neural Ope
 4. Lluís, F., et al. (2020). *Sound field reconstruction in rooms: Inpainting meets super-resolution*. JASA.
 
 5. Bhatia, D., et al. *FPGA-Accelerated CNN Reconstruction for Low-Power Sparse-Array Ultrasound Imaging*.
+
+6. Numerical Recipes the art of scientific computing 3rd edition Press H. William.
+
+7. I acknowledge the use of Claude (Anthropic) for code debugging, implementation guidance, and technical discussion. S
+
+
 
 ---
 
