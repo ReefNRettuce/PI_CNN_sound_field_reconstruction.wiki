@@ -329,17 +329,14 @@ The next phase extends this work to ultrasound using Physics-Informed Neural Ope
 
 1. Shigemi, Kazuhide, Shoichi Koyama, Tomohiko Nakamura, and Hiroshi Saruwatari. “Physics-Informed Convolutional Neural Network with Bicubic Spline Interpolation for Sound Field Estimation.” arXiv:2207.10937. Preprint, arXiv, July 22, 2022. https://doi.org/10.48550/arXiv.2207.10937.
 
-2. Koyama, S., Amengual Garí, S. V., Daudet, L., & Saruwatari, H. (2022). *Physics-informed neural network for acoustic field reconstruction*. arXiv:2110.04178
 
-3. Li, Z., et al. (2023). *Physics-Informed Neural Operator for Learning Partial Differential Equations*. arXiv:2111.03794
+2. Lluís, F., et al. (2020). *Sound field reconstruction in rooms: Inpainting meets super-resolution*. JASA.
 
-4. Lluís, F., et al. (2020). *Sound field reconstruction in rooms: Inpainting meets super-resolution*. JASA.
+3. Bhatia, D., et al. *FPGA-Accelerated CNN Reconstruction for Low-Power Sparse-Array Ultrasound Imaging*.
 
-5. Bhatia, D., et al. *FPGA-Accelerated CNN Reconstruction for Low-Power Sparse-Array Ultrasound Imaging*.
+4. Numerical Recipes the art of scientific computing 3rd edition Press H. William.
 
-6. Numerical Recipes the art of scientific computing 3rd edition Press H. William.
-
-7. I acknowledge the use of Claude (Anthropic) for code debugging, implementation guidance, and technical discussion. S
+5. I acknowledge the use of Claude (Anthropic) for code debugging, implementation guidance, and technical discussion. S
 
 
 
